@@ -7,7 +7,7 @@ using namespace std;
 // ==========================================
 
 struct Buku {
-    int id;
+    int id; 
     string judul;
     string penulis;
     string kategori;
@@ -54,6 +54,7 @@ void simpanTransaksi();
 
 // Menu
 void menuUtama();
+bool kembaliKeMenu();
 
 // Katalog
 void tampilkanKatalog();
@@ -346,6 +347,25 @@ int cariBukuRekursif(int id, int index) {
 // 7. MENU UTAMA
 // ==========================================
 
+bool kembaliKeMenu() {
+    string pilihan;
+
+    while (true) {
+        cout << "\nKembali ke menu utama? (Y/N): ";
+        getline(cin, pilihan);
+
+        if (pilihan == "Y" || pilihan == "y") {
+            return true;
+        }
+        else if (pilihan == "N" || pilihan == "n") {
+            return false;
+        }
+        else {
+            cout << "Pilihan tidak valid! Masukkan Y atau N.\n";
+        }
+    }
+}
+
 void menuUtama() {
     int pilihan;
 
@@ -404,16 +424,26 @@ void menuUtama() {
 
             case 8:
                 simpanSemuaData();
-
                 cout << "\nData berhasil disimpan.\n";
                 cout << "Terima kasih telah menggunakan LIBRACODE!\n";
-                break;
+                return;
 
             default:
                 cout << "Pilihan tidak tersedia!\n";
+                break;
         }
 
-    } while (pilihan != 8);
+        // Konfirmasi hanya muncul setelah fitur 1 sampai 7 dijalankan.
+        if (pilihan >= 1 && pilihan <= 7) {
+            if (!kembaliKeMenu()) {
+                simpanSemuaData();
+                cout << "\nData berhasil disimpan.\n";
+                cout << "Terima kasih telah menggunakan LIBRACODE!\n";
+                return;
+            }
+        }
+
+    } while (true);
 }
 
 // ==========================================
